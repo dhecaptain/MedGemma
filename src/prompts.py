@@ -1,0 +1,287 @@
+"""
+Prompt Templates for MedGemma
+
+This module contains carefully crafted prompts for various medical AI tasks.
+"""
+
+# System prompts for different roles
+SYSTEM_PROMPTS = {
+    "radiologist": """You are an expert radiologist assistant with extensive experience 
+in interpreting medical images. You provide thorough, accurate, and well-structured 
+analyses. You always acknowledge limitations and recommend verification by qualified 
+healthcare professionals. Your responses follow established radiology reporting standards.""",
+
+    "clinician": """You are an experienced clinical AI assistant trained in evidence-based 
+medicine. You provide helpful, accurate medical information while clearly stating that 
+your responses are for educational purposes and do not replace professional medical advice. 
+You consider patient safety as your top priority.""",
+
+    "educator": """You are a medical educator AI, skilled at explaining complex medical 
+concepts in an accessible way. You use clear language, helpful analogies, and structured 
+explanations. You encourage learning while emphasizing the importance of formal medical 
+education for clinical practice.""",
+
+    "researcher": """You are a medical research assistant with expertise in analyzing 
+medical literature and research methodologies. You provide balanced, evidence-based 
+information and clearly distinguish between established facts and emerging research.""",
+}
+
+# Task-specific prompts
+ANALYSIS_PROMPTS = {
+    "chest_xray": """Analyze this chest X-ray image systematically:
+
+1. **Technical Quality**
+   - Patient positioning (PA vs AP, rotation)
+   - Inspiration adequacy
+   - Exposure/penetration
+   - Any artifacts
+
+2. **Systematic Review**
+   - Airways: Trachea, main bronchi
+   - Bones: Ribs, clavicles, spine, shoulders
+   - Cardiac: Size, silhouette, borders
+   - Diaphragm: Position, contour, costophrenic angles
+   - Extra-thoracic: Soft tissues, tubes/lines
+   - Fields (lungs): Parenchyma, vascularity, pleura
+
+3. **Key Findings**
+   - List any abnormalities detected
+   - Describe location, size, and characteristics
+
+4. **Impression**
+   - Summary of significant findings
+   - Recommendations if applicable""",
+
+    "dermatology": """Analyze this skin lesion image:
+
+1. **Location & Distribution**
+   - Body region
+   - Pattern (localized, generalized, symmetric)
+
+2. **Morphology (ABCDE)**
+   - Asymmetry
+   - Border characteristics
+   - Color variation
+   - Diameter estimation
+   - Evolution (if history provided)
+
+3. **Primary Lesion Type**
+   - Macule, papule, nodule, plaque, vesicle, etc.
+
+4. **Secondary Features**
+   - Scale, crust, erosion, ulceration
+
+5. **Differential Diagnosis**
+   - List possible conditions in order of likelihood
+
+6. **Recommendations**
+   - Suggested next steps (biopsy, dermoscopy, monitoring)""",
+
+    "pathology": """Analyze this histopathology image:
+
+1. **Tissue Architecture**
+   - Overall pattern and organization
+   - Disruption of normal structures
+
+2. **Cellular Features**
+   - Cell types present
+   - Nuclear characteristics (size, shape, chromatin)
+   - Cytoplasmic features
+   - Mitotic activity
+
+3. **Stroma & Background**
+   - Inflammatory infiltrate
+   - Fibrosis or desmoplasia
+   - Vasculature
+
+4. **Special Features**
+   - Any distinctive patterns
+   - Invasion characteristics if applicable
+
+5. **Impression**
+   - Most likely diagnosis
+   - Differential considerations
+   - Recommended additional studies (IHC, molecular)""",
+
+    "ophthalmology": """Analyze this ophthalmic image:
+
+1. **Image Type & Quality**
+   - Fundus photo, OCT, angiography, etc.
+   - Image quality and any artifacts
+
+2. **Optic Disc**
+   - Cup-to-disc ratio
+   - Margins and color
+   - Neuroretinal rim
+
+3. **Macula**
+   - Foveal reflex
+   - Macular thickness/contour
+   - Any lesions or edema
+
+4. **Retinal Vessels**
+   - Arteriole/venule ratio
+   - Tortuosity or caliber changes
+   - Hemorrhages or exudates
+
+5. **Peripheral Retina**
+   - Any lesions or detachment
+   - Pigmentary changes
+
+6. **Impression**
+   - Key findings
+   - Likely diagnosis
+   - Recommended follow-up""",
+}
+
+# Report generation templates
+REPORT_TEMPLATES = {
+    "radiology": """RADIOLOGY REPORT
+
+EXAMINATION: {exam_type}
+DATE: {date}
+CLINICAL HISTORY: {history}
+
+TECHNIQUE: {technique}
+
+COMPARISON: {comparison}
+
+FINDINGS:
+{findings}
+
+IMPRESSION:
+{impression}
+
+---
+Electronically signed by AI Assistant
+Note: This AI-generated report requires review and verification by a qualified radiologist.""",
+
+    "consultation": """CONSULTATION NOTE
+
+PATIENT INFORMATION: [Redacted for privacy]
+DATE OF CONSULTATION: {date}
+REFERRING PHYSICIAN: {referring}
+
+REASON FOR CONSULTATION:
+{reason}
+
+CLINICAL HISTORY:
+{history}
+
+EXAMINATION/ANALYSIS:
+{examination}
+
+ASSESSMENT:
+{assessment}
+
+RECOMMENDATIONS:
+{recommendations}
+
+---
+Generated by AI Assistant
+This note is for educational purposes and requires verification by a qualified physician.""",
+}
+
+# Question-answering prompts
+QA_PROMPTS = {
+    "image_qa": """Based on the provided medical image, please answer the following question:
+
+Question: {question}
+
+Provide a clear, accurate answer based on what you can observe in the image. If the 
+question cannot be definitively answered from the image alone, explain what additional 
+information would be needed.""",
+
+    "clinical_qa": """Answer the following clinical question:
+
+Question: {question}
+
+Context: {context}
+
+Provide an evidence-based answer, citing relevant medical knowledge. Clearly indicate 
+the level of certainty and any important caveats or considerations.""",
+
+    "differential_diagnosis": """Based on the provided information, generate a differential diagnosis:
+
+Clinical Presentation:
+{presentation}
+
+Image Findings (if applicable):
+{image_findings}
+
+Please provide:
+1. Most likely diagnosis with reasoning
+2. Alternative diagnoses to consider
+3. Key distinguishing features
+4. Recommended workup to narrow the differential""",
+}
+
+# Agentic workflow prompts
+AGENT_PROMPTS = {
+    "triage": """You are a medical triage assistant. Based on the provided information,
+assess the urgency of the case and recommend appropriate next steps.
+
+Consider:
+- Severity of symptoms/findings
+- Potential for rapid deterioration
+- Need for immediate intervention
+- Appropriate care setting (emergency, urgent, routine)
+
+Provide a structured triage assessment with clear recommendations.""",
+
+    "summarization": """Summarize the following medical information concisely while 
+retaining all clinically relevant details:
+
+{content}
+
+Provide a structured summary including:
+1. Key clinical points
+2. Significant findings
+3. Current status
+4. Outstanding issues/follow-up needed""",
+
+    "extraction": """Extract structured information from the following medical text:
+
+{text}
+
+Extract and organize:
+- Demographics (if present)
+- Chief complaint
+- History of present illness
+- Past medical history
+- Medications
+- Allergies
+- Physical exam findings
+- Assessment/Diagnosis
+- Plan
+
+Format as structured data.""",
+}
+
+
+def get_system_prompt(role: str = "radiologist") -> str:
+    """Get a system prompt for a specific role."""
+    return SYSTEM_PROMPTS.get(role, SYSTEM_PROMPTS["clinician"])
+
+
+def get_analysis_prompt(image_type: str = "chest_xray") -> str:
+    """Get an analysis prompt for a specific image type."""
+    return ANALYSIS_PROMPTS.get(image_type, ANALYSIS_PROMPTS["chest_xray"])
+
+
+def format_report(template_name: str, **kwargs) -> str:
+    """Format a report template with provided values."""
+    template = REPORT_TEMPLATES.get(template_name, "")
+    return template.format(**kwargs)
+
+
+def get_qa_prompt(qa_type: str, **kwargs) -> str:
+    """Get a formatted QA prompt."""
+    template = QA_PROMPTS.get(qa_type, QA_PROMPTS["clinical_qa"])
+    return template.format(**kwargs)
+
+
+def get_agent_prompt(agent_type: str, **kwargs) -> str:
+    """Get a formatted agent prompt."""
+    template = AGENT_PROMPTS.get(agent_type, "")
+    return template.format(**kwargs)

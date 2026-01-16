@@ -1,0 +1,95 @@
+# MedGemma Radiology Assistant
+
+# Git ignore patterns
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Model weights (large files)
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+models/
+
+# Data files
+*.csv
+*.json
+*.parquet
+data/
+datasets/
+
+# Logs
+*.log
+logs/
+runs/
+wandb/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Gradio cache
+flagged/
+gradio_cached_examples/
+
+# Streamlit cache
+.streamlit/
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Hugging Face cache (optional - can be large)
+# ~/.cache/huggingface/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
